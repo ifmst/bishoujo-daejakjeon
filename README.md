@@ -46,7 +46,19 @@ E2E는 `dist/`를 로컬 서버로 띄워 검사하므로 실행 전에 `npm run
 
 ## 배포
 
-`main`에 푸시하면 GitHub Actions가 `vite build` 후 GitHub Pages로 배포합니다.
+빌드 산출물(`dist/`)을 `gh-pages` 브랜치에 올리면 GitHub Pages가 그대로 서비스합니다.
 → https://ifmst.github.io/bishoujo-daejakjeon/
+
+```bash
+npm run build:web
+rm -rf /tmp/ghp && mkdir -p /tmp/ghp && cp -r dist/. /tmp/ghp/
+cd /tmp/ghp && touch .nojekyll && git init -b gh-pages \
+  && git add -A && git commit -m "deploy" \
+  && git remote add origin https://github.com/ifmst/bishoujo-daejakjeon.git \
+  && git push -f origin gh-pages
+```
+
+`main` 브랜치에는 소스와 `.ait` 번들만 두고, 실제 배포는 `gh-pages` 브랜치로 합니다.
+(`.github/workflows`는 이 저장소에 연결된 GitHub App 권한으로는 푸시할 수 없어 브랜치 배포를 사용합니다.)
 
 ⓒ ifmst · 과장된 가상 변신 게임
